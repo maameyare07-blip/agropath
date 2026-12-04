@@ -29,6 +29,20 @@
       "when": 1796361752392,
       "tag": "0003_restrict_has_role",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796362385553,
+      "tag": "0004_testimonial_photo_paths",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796362395884,
+      "tag": "0005_testimonial_photo_check_fn",
+      "breakpoints": true
     }
   ]
 }

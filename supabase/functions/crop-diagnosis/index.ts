@@ -1,4 +1,5 @@
 import { createOpenAI } from "npm:@ai-sdk/openai";
+import { createClient } from "npm:@supabase/supabase-js@2";
 import { streamText, type ModelMessage } from "npm:ai";
 import {
   createLovableAiGatewayRunIdFetch,
@@ -44,6 +45,14 @@ const json = (body: unknown, status: number, extra?: HeadersInit) =>
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+
+  const authHeader = req.headers.get("Authorization") ?? "";
+  if (!authHeader.startsWith("Bearer ")) return json({ error: "Please sign in to use Crop Doctor." }, 401);
+  const authClient = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
+    global: { headers: { Authorization: authHeader } },
+  });
+  const { data: claims, error: authError } = await authClient.auth.getClaims(authHeader.slice(7));
+  if (authError || !claims?.claims?.sub) return json({ error: "Please sign in to use Crop Doctor." }, 401);
 
   const apiKey = Deno.env.get("LOVABLE_API_KEY");
   if (!apiKey) return json({ error: "AI is not configured." }, 500);

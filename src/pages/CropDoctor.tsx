@@ -105,6 +105,10 @@ const CropDoctor = () => {
       setError("Please add a photo or describe the symptoms.");
       return;
     }
+    if (!user) {
+      setError("Please sign in to use Crop Doctor.");
+      return;
+    }
     setLoading(true);
     setError(null);
     setAnswer(null);
@@ -216,7 +220,7 @@ const CropDoctor = () => {
 
               {error && (
                 <p className="text-destructive text-sm flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4" /> {tr(error)}
+                  <AlertTriangle className="w-4 h-4" /> {tr(error)}{!user && <Link to="/farmer/login" className="text-primary underline">{t.signInToSave}</Link>}
                 </p>
               )}
 

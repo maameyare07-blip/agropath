@@ -329,6 +329,10 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_approved_testimonial_photo: {
+        Args: { _name: string }
+        Returns: boolean
+      }
     }
     Enums: {
       app_role: "admin" | "user"

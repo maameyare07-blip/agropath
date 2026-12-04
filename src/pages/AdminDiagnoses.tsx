@@ -14,10 +14,10 @@ export default function AdminDiagnoses() {
     const result = await supabase.from("diagnoses").select("id,user_id,created_at,crop,symptoms,answer,photo_paths", { count: "exact" }).order("created_at", { ascending: false }).order("id").range(page * PAGE_SIZE, (page + 1) * PAGE_SIZE - 1);
     if (result.error) throw result.error;
     const paths = (result.data ?? []).flatMap(row => row.photo_paths);
-    const signed = paths.length ? await supabase.storage.from("crop-photos").createSignedUrls(paths, 3600) : null;
+    const signed = paths.length ? await supabase.storage.from("crop-photos").createSignedUrls(paths, 300) : null;
     const urls = new Map((signed?.data ?? []).map(row => [row.path, row.signedUrl]));
     return { count: result.count ?? 0, photoError: !!signed?.error || (signed?.data ?? []).some(row => !!row.error), items: (result.data ?? []).map(row => ({ ...row, photos: row.photo_paths.map(path => urls.get(path)).filter((url): url is string => typeof url === "string" && !!url) })) };
-  }, staleTime: 5 * 60 * 1000 });
+  }, staleTime: 4 * 60 * 1000 });
   return <main>
     <div className="flex flex-wrap items-center justify-between gap-4 mb-6"><div><h1 className="font-heading text-3xl font-bold">{text("Crop Doctor")}</h1><p className="text-muted-foreground mt-2">{text("Read-only submissions")} · {rows.data?.count ?? "—"}</p></div><Button variant="outline" disabled={rows.isFetching} onClick={() => void rows.refetch()}><RefreshCw />{text("Refresh")}</Button></div>
     {rows.isPending ? <Loader2 aria-label={text("Loading")} className="animate-spin text-primary" /> : rows.isError ? <div role="alert"><p>{text("Unable to load diagnoses")}</p><Button className="mt-4" onClick={() => void rows.refetch()}>{text("Retry")}</Button></div> : <>

@@ -2,6 +2,7 @@ import { useText } from "@/lib/farmerI18n";
 import { useEffect, useState, useCallback } from "react";
 import { Loader2, Check, X, Trash2, Pencil, ExternalLink } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { resolveTestimonialPhotos } from "@/lib/testimonialPhotos";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -63,6 +64,7 @@ const AdminTestimonials = () => {
   const [editing, setEditing] = useState<Row | null>(null);
   const [deleting, setDeleting] = useState<Row | null>(null);
   const [saving, setSaving] = useState(false);
+  const [photoLinks, setPhotoLinks] = useState<Map<string, string | null>>(new Map());
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -73,7 +75,8 @@ const AdminTestimonials = () => {
     if (error) {
       toast({ title: tr("Failed to load"), description: error.message, variant: "destructive" });
     }
-    setRows((data as Row[]) ?? []);
+    setRows(((data as Row[]) ?? []).map(r => ({ ...r, photo_url: r.photo_url })));
+    setPhotoLinks(new Map((await resolveTestimonialPhotos(((data as Row[]) ?? []).map(r => ({ id: r.id, photo_url: r.photo_url })))).map(r => [r.id, r.photo_url])));
     setLoading(false);
   }, []);
 
@@ -92,6 +95,9 @@ const AdminTestimonials = () => {
   const remove = async () => {
     if (!deleting) return;
     const { error } = await supabase.from("testimonials").delete().eq("id", deleting.id);
+    if (!error && deleting.photo_url && !/^https?:\/\//i.test(deleting.photo_url)) {
+      await supabase.storage.from("testimonial-photos").remove([deleting.photo_url]);
+    }
     if (error) {
       toast({ title: tr("Delete failed"), description: error.message, variant: "destructive" });
     } else {
@@ -169,9 +175,9 @@ const AdminTestimonials = () => {
               <div key={r.id} className="bg-card border border-border rounded-lg p-5 sm:p-6">
                 <div className="flex flex-col sm:flex-row gap-5">
                   <div className="flex-shrink-0">
-                    {r.photo_url ? (
+                    {photoLinks.get(r.id) ? (
                       <img
-                        src={r.photo_url}
+                        src={photoLinks.get(r.id) ?? undefined}
                         alt={r.full_name}
                         className="w-20 h-20 rounded-full object-cover border border-border"
                       />
@@ -220,9 +226,9 @@ const AdminTestimonials = () => {
                         onClick={() => setDeleting(r)}
                       >
                         <Trash2 className="w-4 h-4 me-1" />{tr("Delete")}</Button>
-                      {r.photo_url && (
+                      {photoLinks.get(r.id) && (
                         <a
-                          href={r.photo_url}
+                          href={photoLinks.get(r.id) ?? undefined}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center text-xs text-muted-foreground hover:text-primary ml-auto"

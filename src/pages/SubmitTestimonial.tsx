@@ -75,10 +75,7 @@ const SubmitTestimonial = () => {
           .from("testimonial-photos")
           .upload(path, file, { contentType: file.type, upsert: false });
         if (upErr) throw upErr;
-        const { data: signed } = await supabase.storage
-          .from("testimonial-photos")
-          .createSignedUrl(path, 60 * 60 * 24 * 365 * 5); // 5 years
-        photo_url = signed?.signedUrl ?? null;
+        photo_url = path;
       }
 
       const { error } = await supabase.from("testimonials").insert({

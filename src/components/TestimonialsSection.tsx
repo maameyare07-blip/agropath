@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { resolveTestimonialPhotos } from "@/lib/testimonialPhotos";
 
 
 type Testimonial = {
@@ -62,7 +63,7 @@ const TestimonialsSection = () => {
     (async () => {
       const { data } = await (supabase as any).rpc("get_approved_testimonials");
 
-      setItems((data as Testimonial[]) ?? []);
+      setItems(await resolveTestimonialPhotos((data as Testimonial[]) ?? []));
       setLoading(false);
     })();
   }, []);
