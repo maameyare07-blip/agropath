@@ -1,4 +1,5 @@
 # Admin panel
+- [x] Fix selected testimonial photo withdrawal finding with revocable public reads and regression checks.
 - [ ] Add protected overview statistics, read-only farmer diagnoses/photos, and site health with confirmed clear-all.
 - [ ] Extend admin navigation and privacy disclosures in all languages; verify permissions and dashboard flows.
 - [x] Optimize existing phone layouts and navigation, preserving all content and languages; verify narrow Arabic/Somali screens.

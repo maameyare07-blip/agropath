@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Read photos of approved testimonials" ON storage.objects;

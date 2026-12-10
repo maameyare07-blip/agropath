@@ -43,6 +43,13 @@
       "when": 1796362395884,
       "tag": "0005_testimonial_photo_check_fn",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796883864935,
+      "tag": "0006_revocable_public_testimonial_photos",
+      "breakpoints": true
     }
   ]
 }

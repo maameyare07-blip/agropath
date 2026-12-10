@@ -76,7 +76,7 @@ const AdminTestimonials = () => {
       toast({ title: tr("Failed to load"), description: error.message, variant: "destructive" });
     }
     setRows(((data as Row[]) ?? []).map(r => ({ ...r, photo_url: r.photo_url })));
-    setPhotoLinks(new Map((await resolveTestimonialPhotos(((data as Row[]) ?? []).map(r => ({ id: r.id, photo_url: r.photo_url })))).map(r => [r.id, r.photo_url])));
+    setPhotoLinks(new Map((await resolveTestimonialPhotos(((data as Row[]) ?? []).map(r => ({ id: r.id, photo_url: r.photo_url })), true)).map(r => [r.id, r.photo_url])));
     setLoading(false);
   }, []);
 
