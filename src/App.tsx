@@ -5,6 +5,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Analytics } from "@vercel/analytics/react";
 import GoogleAnalytics from "@/components/GoogleAnalytics.tsx";
+import VisitorTracker from "@/components/VisitorTracker";
+import AdminVisitors from "@/pages/AdminVisitors";
 
 import Index from "./pages/Index.tsx";
 import NotFound from "./pages/NotFound.tsx";
@@ -39,6 +41,7 @@ const App = () => (
       <FarmerLangProvider>
       <BrowserRouter>
         <GoogleAnalytics />
+        <VisitorTracker />
         <ScrollToHash />
         <Routes>
 
@@ -48,6 +51,7 @@ const App = () => (
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Navigate to="overview" replace />} />
             <Route path="overview" element={<AdminOverview />} />
+            <Route path="visitors" element={<AdminVisitors />} />
             <Route path="diagnoses" element={<AdminDiagnoses />} />
             <Route path="errors" element={<AdminErrors />} />
             <Route path="subscribers" element={<AdminSubscribers />} />

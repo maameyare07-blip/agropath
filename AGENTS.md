@@ -11,3 +11,4 @@
 - Phone layouts share translated bottom farmer navigation and the existing routes/language provider rather than a separate mobile site; why: all content stays consistent across devices and languages.
 - Testimonial photos store object paths; public images use the testimonial-photo function with approval/consent checks on every uncached read, while only admins can mint 5-minute storage links and delete files; why: public links must stop serving withdrawn photos without waiting for token expiry.
 - Admin crop-photo signed links last 5 minutes; why: revoked admins must not keep long-lived access.
+- Visitor statistics collect only accepted, non-DNT/GPC public-site navigation on the exact published hostname; random visit IDs stay in memory, ingest writes through a validated public function, reports use admin RLS, and absent country headers remain unknown; why: private reports without account tracking, fabricated locations, or preview inflation.

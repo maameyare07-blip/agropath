@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import Seo from "@/components/Seo";
 
 const EMAIL = "maameyare07@gmail.com";
-const LAST_UPDATED = "6 November 2026";
+const LAST_UPDATED = "12 December 2026";
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => { const tr = useText(); return (
   <div className="bg-card rounded-2xl border border-border shadow-sm p-6 lg:p-8">
@@ -45,6 +45,7 @@ const PrivacyPolicy = () => { const tr = useText(); return (
           </Section>
 
           <Section title={tr("Analytics and Cookies")}>
+            <p>{tr("A separate private visitor counter records public page visits after you accept the cookie notice. It uses a random reference held only in the open page, and stores the public page path, time, device category, referring website name and approximate country when available. It does not store names, emails, account IDs, IP addresses or full referring URLs. Reloading starts a new visit. Only administrators can view the report. Tracking protection is respected.")}</p>
             <p>{tr("This site uses Google Analytics 4 to understand general site traffic — for example which pages are visited, how visitors arrive, approximate location, device type, and overall usage patterns. Google Analytics sets cookies in your browser to measure this.")}</p>
             <p>{tr("This data is aggregated and used only to improve the site. It is not used to identify you personally. You can block or delete these cookies in your browser settings at any time, and browser-level tracking protection or the Google Analytics opt-out add-on will also prevent this measurement.")}</p>
           </Section>

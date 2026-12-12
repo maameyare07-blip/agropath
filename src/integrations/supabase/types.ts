@@ -274,6 +274,37 @@ export type Database = {
         }
         Relationships: []
       }
+      visitor_page_views: {
+        Row: {
+          country: string | null
+          created_at: string
+          device: string
+          id: string
+          path: string
+          source: string
+          visit_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          country?: string | null
+          created_at?: string
+          device: string
+          id: string
+          path: string
+          source: string
+          visit_id: string
+        }
+        Update: {
+          country?: string | null
+          created_at?: string
+          device?: string
+          id?: string
+          path?: string
+          source?: string
+          visit_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       public_testimonials: {
@@ -333,6 +364,7 @@ export type Database = {
         Args: { _name: string }
         Returns: boolean
       }
+      visitor_statistics: { Args: { _days?: number }; Returns: Json }
     }
     Enums: {
       app_role: "admin" | "user"

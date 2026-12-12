@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { Loader2, LogOut, Mail, MessageSquare, BookOpen, ShieldCheck, LayoutDashboard, Sprout, Activity } from "lucide-react";
+import { Loader2, LogOut, Mail, MessageSquare, BookOpen, ShieldCheck, LayoutDashboard, Sprout, Activity, BarChart3 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import AgroPathLogo from "@/components/AgroPathLogo";
@@ -50,6 +50,7 @@ export default function AdminLayout() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8"><div className="flex items-center gap-2 text-primary mb-5"><ShieldCheck className="w-5 h-5" /><span className="font-semibold">{text("Admin panel")}</span></div>
       <nav aria-label={text("Admin navigation")} className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 border-b pb-5 mb-8">{[
         { to: "/admin/overview", label: "Overview", icon: LayoutDashboard },
+        { to: "/admin/visitors", label: "Visitor statistics", icon: BarChart3 },
         { to: "/admin/testimonials", label: "Testimonials", icon: MessageSquare },
         { to: "/admin/subscribers", label: "Subscribers", icon: Mail },
         { to: "/admin/content", label: "Content", icon: BookOpen },

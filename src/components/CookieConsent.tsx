@@ -26,6 +26,7 @@ const CookieConsent = () => {
       // ignore
     }
     setVisible(false);
+    window.dispatchEvent(new Event("agropath-consent-accepted"));
   };
 
   return (
