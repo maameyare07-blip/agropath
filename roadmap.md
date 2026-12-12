@@ -1,4 +1,5 @@
 # Admin panel
+- [ ] Add a private Visitor statistics page for administrators; waiting for the owner's statistics-source choice.
 - [x] Fix selected testimonial photo withdrawal finding with revocable public reads and regression checks.
 - [ ] Add protected overview statistics, read-only farmer diagnoses/photos, and site health with confirmed clear-all.
 - [ ] Extend admin navigation and privacy disclosures in all languages; verify permissions and dashboard flows.
