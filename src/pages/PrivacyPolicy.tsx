@@ -45,6 +45,7 @@ const PrivacyPolicy = () => { const tr = useText(); return (
           </Section>
 
           <Section title={tr("Analytics and Cookies")}>
+            <p>{tr("For approximate visitor countries, the browser contacts Country.is after acceptance. That service receives your network address to determine a country. AgroPath keeps only the country code, not the address. If the lookup is blocked or unavailable, the report shows an unknown country.")}</p>
             <p>{tr("A separate private visitor counter records public page visits after you accept the cookie notice. It uses a random reference held only in the open page, and stores the public page path, time, device category, referring website name and approximate country when available. It does not store names, emails, account IDs, IP addresses or full referring URLs. Reloading starts a new visit. Only administrators can view the report. Tracking protection is respected.")}</p>
             <p>{tr("This site uses Google Analytics 4 to understand general site traffic — for example which pages are visited, how visitors arrive, approximate location, device type, and overall usage patterns. Google Analytics sets cookies in your browser to measure this.")}</p>
             <p>{tr("This data is aggregated and used only to improve the site. It is not used to identify you personally. You can block or delete these cookies in your browser settings at any time, and browser-level tracking protection or the Google Analytics opt-out add-on will also prevent this measurement.")}</p>

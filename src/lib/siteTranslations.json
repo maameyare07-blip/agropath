@@ -2290,5 +2290,145 @@
   "Please sign in to use Crop Doctor.": [
     "Fadlan gal si aad u isticmaasho Crop Doctor.",
     "يرجى تسجيل الدخول لاستخدام طبيب المحاصيل."
+  ],
+  "Visitor statistics": [
+    "Tirakoobka booqdayaasha",
+    "إحصاءات الزوار"
+  ],
+  "Your website’s progress, visible only to administrators.": [
+    "Horumarka boggaaga, oo ay arki karaan maamulayaasha oo keliya.",
+    "تقدم موقعك، متاح للمسؤولين فقط."
+  ],
+  "Reporting period": [
+    "Muddada warbixinta",
+    "فترة التقرير"
+  ],
+  "Last 30 days": [
+    "30-kii maalmood ee ugu dambeeyay",
+    "آخر 30 يومًا"
+  ],
+  "Last 90 days": [
+    "90-kii maalmood ee ugu dambeeyay",
+    "آخر 90 يومًا"
+  ],
+  "Dates use UTC and include today.": [
+    "Taariikhuhu waxay adeegsadaan UTC waxaana ku jira maanta.",
+    "التواريخ بتوقيت UTC وتشمل اليوم."
+  ],
+  "Unable to load visitor statistics.": [
+    "Lama soo bandhigi karo tirakoobka booqdayaasha.",
+    "تعذر تحميل إحصاءات الزوار."
+  ],
+  "Visits": [
+    "Booqashooyinka",
+    "الزيارات"
+  ],
+  "Page views": [
+    "Aragtiyada bogagga",
+    "مشاهدات الصفحات"
+  ],
+  "Known countries": [
+    "Dalalka la og yahay",
+    "البلدان المعروفة"
+  ],
+  "Previous period:": [
+    "Muddadii hore:",
+    "الفترة السابقة:"
+  ],
+  "No visits recorded yet": [
+    "Weli booqashooyin lama diiwaangelin",
+    "لم تُسجَّل زيارات بعد"
+  ],
+  "This separate counter starts with new visits after publishing. Earlier Lovable analytics history is not imported. Preview visits are excluded.": [
+    "Tiriyahan gaar ah wuxuu bilaabaa booqashooyinka cusub marka bogga la daabaco. Taariikhdii hore ee Lovable lama soo gelinayo. Booqashooyinka hordhaca lama tiriyo.",
+    "يبدأ هذا العداد المستقل بالزيارات الجديدة بعد النشر. لا يتم استيراد سجل Lovable السابق، وتُستبعد زيارات المعاينة."
+  ],
+  "Daily progress": [
+    "Horumarka maalinlaha ah",
+    "التقدم اليومي"
+  ],
+  "View daily totals": [
+    "Eeg wadarta maalin kasta",
+    "عرض الإجماليات اليومية"
+  ],
+  "Countries": [
+    "Dalalka",
+    "البلدان"
+  ],
+  "Popular pages": [
+    "Bogagga ugu caansan",
+    "الصفحات الأكثر زيارة"
+  ],
+  "Devices": [
+    "Qalabka",
+    "الأجهزة"
+  ],
+  "Traffic sources": [
+    "Ilaha booqashooyinka",
+    "مصادر الزيارات"
+  ],
+  "Unknown country": [
+    "Dal aan la garanayn",
+    "بلد غير معروف"
+  ],
+  "Direct / internal": [
+    "Toos / gudaha",
+    "مباشر / داخلي"
+  ],
+  "Mobile": [
+    "Taleefan",
+    "هاتف"
+  ],
+  "Tablet": [
+    "Taablet",
+    "جهاز لوحي"
+  ],
+  "Desktop": [
+    "Kombiyuutar",
+    "حاسوب"
+  ],
+  "No visits in this period.": [
+    "Muddadan booqashooyin ma jiraan.",
+    "لا توجد زيارات في هذه الفترة."
+  ],
+  "Top 20 shown.": [
+    "20-ka ugu sarreeya ayaa la muujiyay.",
+    "تُعرض أعلى 20 نتيجة."
+  ],
+  "A visit is one open page session, not a unique person. Reloading or opening another tab starts another visit.": [
+    "Booqasho waa kalfadhi bog furan, ma aha qof gaar ah. Dib-u-furista ama furista tab kale waxay bilowdaa booqasho cusub.",
+    "الزيارة جلسة صفحة مفتوحة، وليست شخصًا فريدًا. إعادة التحميل أو فتح علامة تبويب أخرى تبدأ زيارة جديدة."
+  ],
+  "Only public pages on the published website count, after the cookie notice is accepted. Tracking protection, bots, private pages and previews are excluded, so totals may differ from Lovable Analytics.": [
+    "Bogagga dadweynaha ee la daabacay ayaa la tirinayaa kaddib marka ogeysiiska cookies la aqbalo. Ilaalinta la-socodka, bots, bogagga gaarka ah iyo hordhaca waa laga reebaa, sidaas darteed wadartu way ka duwanaan kartaa Lovable Analytics.",
+    "تُحتسب الصفحات العامة في الموقع المنشور فقط بعد قبول إشعار ملفات الارتباط. تُستبعد حماية التتبع والروبوتات والصفحات الخاصة والمعاينات، لذا قد تختلف الإجماليات عن Lovable Analytics."
+  ],
+  "Countries are approximate network-reported locations when available; unavailable locations are shown as Unknown country. No names, emails, account IDs or IP addresses are stored. Sources show referring website names only.": [
+    "Dalalku waa qiyaas ay shabakadu sheegto marka la heli karo; haddii aan la helin waxaa la muujiyaa Dal aan la garanayn. Lama kaydiyo magacyo, iimayllo, aqoonsiyo akoon ama cinwaanno IP. Iluhu waxay muujiyaan magacyada bogagga soo gudbiyay oo keliya.",
+    "البلدان مواقع تقريبية تُبلغ عنها الشبكة عند توفرها؛ وإلا تظهر كبلد غير معروف. لا تُخزَّن الأسماء أو رسائل البريد أو معرّفات الحسابات أو عناوين IP. تُعرض أسماء المواقع المُحيلة فقط."
+  ],
+  "New visits appear when you refresh this report. Public counters can be affected by automated or spoofed requests.": [
+    "Booqashooyinka cusub waxay muuqdaan marka warbixinta la cusbooneysiiyo. Tiriyeyaasha dadweynaha waxaa saamayn kara codsiyo otomaatig ah ama been-abuur ah.",
+    "تظهر الزيارات الجديدة عند تحديث التقرير. قد تتأثر العدادات العامة بطلبات آلية أو مزيفة."
+  ],
+  "First recorded visit:": [
+    "Booqashadii ugu horreysay ee la diiwaangeliyay:",
+    "أول زيارة مسجلة:"
+  ],
+  "12 December 2026": [
+    "12 Diseembar 2026",
+    "12 ديسمبر 2026"
+  ],
+  "A separate private visitor counter records public page visits after you accept the cookie notice. It uses a random reference held only in the open page, and stores the public page path, time, device category, referring website name and approximate country when available. It does not store names, emails, account IDs, IP addresses or full referring URLs. Reloading starts a new visit. Only administrators can view the report. Tracking protection is respected.": [
+    "Tiriye gaar ah oo booqdayaasha ah ayaa diiwaangeliya booqashooyinka bogagga dadweynaha marka aad aqbasho ogeysiiska cookies. Wuxuu adeegsadaa tixraac aan kala sooc lahayn oo bogga furan ku jira oo keliya, wuxuuna kaydiyaa waddada bogga dadweynaha, waqtiga, nooca qalabka, magaca bogga soo gudbiyay iyo dalka la qiyaasay marka la heli karo. Ma kaydiyo magacyo, iimayllo, aqoonsiyo akoon, cinwaanno IP ama xiriirro buuxa oo soo gudbin ah. Dib-u-furistu waxay bilowdaa booqasho cusub. Maamulayaasha oo keliya ayaa arki kara warbixinta. Ilaalinta la-socodka waa la ixtiraamaa.",
+    "يسجل عداد زوار خاص ومستقل زيارات الصفحات العامة بعد قبول إشعار ملفات الارتباط. يستخدم مرجعًا عشوائيًا محفوظًا في الصفحة المفتوحة فقط، ويخزن مسار الصفحة العامة والوقت وفئة الجهاز واسم الموقع المُحيل والبلد التقريبي عند توفره. لا يخزن الأسماء أو رسائل البريد أو معرّفات الحسابات أو عناوين IP أو روابط الإحالة الكاملة. إعادة التحميل تبدأ زيارة جديدة. يمكن للمسؤولين فقط عرض التقرير، وتُحترم حماية التتبع."
+  ],
+  "For approximate visitor countries, the browser contacts Country.is after acceptance. That service receives your network address to determine a country. AgroPath keeps only the country code, not the address. If the lookup is blocked or unavailable, the report shows an unknown country.": [
+    "Si loo qiyaaso dalka booqdayaasha, biraawsarku wuxuu la xiriiraa Country.is marka la aqbalo. Adeeggaasi wuxuu helaa cinwaanka shabakaddaada si uu dalka u go'aamiyo. AgroPath wuxuu kaydiyaa koodhka dalka oo keliya, ma aha cinwaanka. Haddii raadinta la xannibo ama aan la heli karin, warbixintu waxay muujisaa dal aan la garanayn.",
+    "لتقدير بلدان الزوار، يتصل المتصفح بخدمة Country.is بعد القبول. تتلقى الخدمة عنوان شبكتك لتحديد البلد. يحتفظ AgroPath برمز البلد فقط، لا بالعنوان. إذا حُظر البحث أو تعذر، يظهر بلد غير معروف في التقرير."
+  ],
+  "Country lookup uses Country.is after acceptance. VPNs, network routing and blocked lookups can affect the results.": [
+    "Raadinta dalka waxay adeegsataa Country.is marka la aqbalo. VPN, marinnada shabakadda iyo raadinta la xannibo waxay saamayn karaan natiijooyinka.",
+    "يستخدم البحث عن البلد Country.is بعد القبول. قد تؤثر الشبكات الافتراضية ومسارات الشبكة وحظر البحث في النتائج."
   ]
 }

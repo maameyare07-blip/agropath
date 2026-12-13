@@ -15,6 +15,22 @@ export function trafficSource(referrer: string) {
   } catch { return "direct"; }
 }
 
+// One country lookup per open-page visit. The IP field is never kept or sent to AgroPath.
+let countryLookup: Promise<string | null> | undefined;
+export function visitorCountry(): Promise<string | null> {
+  countryLookup ??= (async () => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2000);
+    try {
+      const response = await fetch("https://api.country.is/", { signal: controller.signal, credentials: "omit", referrerPolicy: "no-referrer" });
+      if (!response.ok) return null;
+      const { country } = await response.json();
+      return typeof country === "string" && /^[A-Z]{2}$/.test(country) && country !== "XX" ? country : null;
+    } catch { return null; } finally { clearTimeout(timeout); }
+  })();
+  return countryLookup;
+}
+
 export type TrafficGroup = { label: string; visits?: number; views?: number };
 export type TrafficReport = {
   visits: number; views: number; previous_visits: number; previous_views: number;

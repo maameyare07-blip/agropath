@@ -1,4 +1,4 @@
-export type VisitInput = { id: string; visit_id: string; path: string; source: string };
+export type VisitInput = { id: string; visit_id: string; path: string; source: string; country?: string | null };
 export type VisitRow = VisitInput & { country: string | null; device: "mobile" | "tablet" | "desktop" };
 export function deviceCategory(ua: string): VisitRow["device"] {
   if (/ipad|tablet|android(?!.*mobile)/i.test(ua)) return "tablet";
@@ -26,7 +26,7 @@ export function createVisitHandler(deps: {
       if (text.length > 1024) return reply(413);
       const parsed = deps.parse(JSON.parse(text));
       if (!parsed) return reply(400);
-      const ok = await deps.insert({ ...parsed, country: reportedCountry(req.headers.get("cf-ipcountry")), device: deviceCategory(ua) });
+      const ok = await deps.insert({ ...parsed, country: reportedCountry(parsed.country ?? req.headers.get("cf-ipcountry")), device: deviceCategory(ua) });
       return reply(ok ? 204 : 503);
     } catch { return reply(400); }
   };

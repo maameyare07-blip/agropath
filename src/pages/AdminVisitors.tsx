@@ -62,6 +62,7 @@ export default function AdminVisitors() {
         <p>{text("A visit is one open page session, not a unique person. Reloading or opening another tab starts another visit.")}</p>
         <p>{text("Only public pages on the published website count, after the cookie notice is accepted. Tracking protection, bots, private pages and previews are excluded, so totals may differ from Lovable Analytics.")}</p>
         <p>{text("Countries are approximate network-reported locations when available; unavailable locations are shown as Unknown country. No names, emails, account IDs or IP addresses are stored. Sources show referring website names only.")}</p>
+        <p>{text("Country lookup uses Country.is after acceptance. VPNs, network routing and blocked lookups can affect the results.")}</p>
         <p>{text("New visits appear when you refresh this report. Public counters can be affected by automated or spoofed requests.")}</p>
         {stats.data.first_recorded_at && <p>{text("First recorded visit:")} {new Date(stats.data.first_recorded_at).toLocaleString(lang, { timeZone: "UTC" })} UTC</p>}
       </aside>

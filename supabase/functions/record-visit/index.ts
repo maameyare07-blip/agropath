@@ -7,6 +7,7 @@ const schema = z.object({
   id: z.uuid(), visit_id: z.uuid(),
   path: z.enum(["/", "/trainings", "/crop-doctor", "/privacy-policy", "/testimonial"]),
   source: z.string().min(1).max(253).regex(/^[a-z0-9.-]+$/),
+  country: z.string().regex(/^[A-Z]{2}$/).nullable().optional(),
 }).strict();
 const url = Deno.env.get("SUPABASE_URL");
 const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");

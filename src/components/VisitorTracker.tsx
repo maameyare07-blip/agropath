@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { shouldRecordVisit, trafficSource } from "@/lib/visitorStatistics";
+import { shouldRecordVisit, trafficSource, visitorCountry } from "@/lib/visitorStatistics";
 
 // Memory only: reloads/new tabs start a new visit. Never link traffic to farmer accounts.
 let visitId: string | undefined;
@@ -18,10 +18,12 @@ export default function VisitorTracker() {
       lastNavigation = location.key;
       visitId ??= crypto.randomUUID();
       // Only public paths; never send search parameters, account IDs, emails, or symptom data.
-      void supabase.functions.invoke("record-visit", { body: {
+      const body = {
         id: crypto.randomUUID(), visit_id: visitId, path: location.pathname,
         source: trafficSource(document.referrer),
-      }}).catch(() => { /* Measurement must never interrupt the website. */ });
+      };
+      void visitorCountry().then(country => supabase.functions.invoke("record-visit", { body: { ...body, country } }))
+        .catch(() => { /* Measurement must never interrupt the website. */ });
     };
     record();
     window.addEventListener("agropath-consent-accepted", record);
