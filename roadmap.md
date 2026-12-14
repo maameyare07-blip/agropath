@@ -10,6 +10,7 @@
 - [x] Verify admin management, public visibility, and access restrictions.
 
 # Language versions
+- [ ] Complete full Somali/Arabic localization: central exact owner names, one dictionary per language, localized metadata/public content/organizations, original official titles and testimonial toggles, browser-language default, Western digits, and RTL verification. Audit completed; implementation blocked by unavailable workspace credits.
 - [x] Finish Somali and Arabic FAQ, Commitment, and partnership sections and shared navigation.
 - [x] Walk both languages through FAQs, partnership links, navigation, and persistence in the preview.
 - [x] Complete public-page Somali and Arabic text.
