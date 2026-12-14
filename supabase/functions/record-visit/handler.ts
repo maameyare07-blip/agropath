@@ -26,7 +26,8 @@ export function createVisitHandler(deps: {
       if (text.length > 1024) return reply(413);
       const parsed = deps.parse(JSON.parse(text));
       if (!parsed) return reply(400);
-      const ok = await deps.insert({ ...parsed, country: reportedCountry(parsed.country ?? req.headers.get("cf-ipcountry")), device: deviceCategory(ua) });
+      const source = /^\d+(?:\.\d+){3}$/.test(parsed.source) ? "direct" : parsed.source;
+      const ok = await deps.insert({ ...parsed, source, country: reportedCountry(parsed.country ?? req.headers.get("cf-ipcountry")), device: deviceCategory(ua) });
       return reply(ok ? 204 : 503);
     } catch { return reply(400); }
   };

@@ -35,6 +35,8 @@ it("strips private paths, query strings and fragments from sources", () => {
   expect(trafficSource("https://www.example.org/private?email=private@example.org#details")).toBe("example.org");
   expect(trafficSource("https://agropath.lovable.app/admin/visitors")).toBe("direct");
   expect(trafficSource("not a url")).toBe("direct");
+  expect(trafficSource("https://192.0.2.1/private")).toBe("direct");
+  expect(trafficSource("https://[2001:db8::1]/private")).toBe("direct");
 });
 it("leaves unavailable countries unknown instead of guessing", () => {
   expect(reportedCountry(null)).toBeNull();

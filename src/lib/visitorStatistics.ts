@@ -11,6 +11,7 @@ export function trafficSource(referrer: string) {
     const url = new URL(referrer);
     if (!/^https?:$/.test(url.protocol)) return "direct";
     const host = url.hostname.toLowerCase().replace(/^www\./, "");
+    if (/^\d+(?:\.\d+){3}$/.test(host) || host.includes(":")) return "direct";
     return host === PUBLIC_SITE_HOST ? "direct" : host;
   } catch { return "direct"; }
 }
