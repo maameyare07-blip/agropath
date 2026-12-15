@@ -6,7 +6,7 @@ import AgroPathLogo from "./AgroPathLogo";
 import Wordmark from "./Wordmark";
 import ThemeToggle from "./ThemeToggle";
 import LangToggle from "./LangToggle";
-import { useText } from "@/lib/farmerI18n";
+import { useLang, useText } from "@/lib/farmerI18n";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -36,6 +36,7 @@ const BLOG_URL = "https://pathosolutions.lovable.app/";
 
 const Navbar = () => {
   const text = useText();
+  const { lang } = useLang();
   const [isOpen, setIsOpen] = useState(false);
   const [credentialsOpen, setCredentialsOpen] = useState(false);
   const location = useLocation();
@@ -79,7 +80,7 @@ const Navbar = () => {
               </Link>
             ))}
 
-            <DropdownMenu>
+            <DropdownMenu dir={lang === "ar" ? "rtl" : "ltr"}>
               <DropdownMenuTrigger className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors flex items-center gap-1 outline-none">
                 {text("Credentials")}
                 <ChevronDown className="w-4 h-4" />

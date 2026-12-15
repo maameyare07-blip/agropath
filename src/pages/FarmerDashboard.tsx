@@ -1,3 +1,4 @@
+import { useLocale } from "@/lib/farmerI18n";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Loader2, LogOut, Sprout, Trash2, Pencil } from "lucide-react";
@@ -22,9 +23,10 @@ type Log = Tables<"symptom_logs">;
 type Note = Tables<"crop_notes">;
 
 const card = "bg-card rounded-2xl border border-border shadow-sm p-5 sm:p-6";
-const fmt = (d: string) => new Date(d).toLocaleDateString();
+const fmt = (d: string, locale: string) => new Date(d).toLocaleDateString(locale);
 
 const Diagnoses = ({ userId }: { userId: string }) => {
+  const locale = useLocale();
   const { t, lang } = useFarmerLang();
   const tr = useText();
   const [items, setItems] = useState<Diagnosis[] | null>(null);
@@ -59,7 +61,7 @@ const Diagnoses = ({ userId }: { userId: string }) => {
           <div className="flex items-start justify-between gap-3">
             <div>
               <h3 className="font-heading font-bold text-lg text-foreground">{d.crop || "—"}</h3>
-              <p className="text-xs text-muted-foreground">{fmt(d.created_at)}</p>
+              <p className="text-xs text-muted-foreground">{fmt(d.created_at, locale)}</p>
             </div>
             <Button variant="ghost" size="icon" className="h-11 w-11" aria-label={t.del} onClick={() => remove(d)}><Trash2 className="w-4 h-4" /></Button>
           </div>
@@ -84,6 +86,7 @@ const Diagnoses = ({ userId }: { userId: string }) => {
 };
 
 const Tracker = ({ userId }: { userId: string }) => {
+  const locale = useLocale();
   const { t, lang } = useFarmerLang();
   const tr = useText();
   const [logs, setLogs] = useState<Log[]>([]);
@@ -130,7 +133,7 @@ const Tracker = ({ userId }: { userId: string }) => {
           </select>
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={shown.map((l) => ({ date: fmt(l.observed_on), severity: l.severity, crop: l.crop }))}>
+              <LineChart data={shown.map((l) => ({ date: fmt(l.observed_on, locale), severity: l.severity, crop: l.crop }))}>
                 <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                 <XAxis dataKey="date" stroke="hsl(var(--muted-foreground))" fontSize={12} />
                 <YAxis domain={[1, 5]} ticks={[1, 2, 3, 4, 5]} stroke="hsl(var(--muted-foreground))" fontSize={12} />
@@ -144,7 +147,7 @@ const Tracker = ({ userId }: { userId: string }) => {
               <li key={l.id} className="py-3 flex items-start justify-between gap-3 text-sm">
                 <div>
                   <p className="text-foreground font-medium">{l.crop}{l.plot ? ` · ${l.plot}` : ""} — {t.severity} {l.severity}/5</p>
-                  <p className="text-muted-foreground">{fmt(l.observed_on)}{l.notes ? ` · ${l.notes}` : ""}</p>
+                  <p className="text-muted-foreground">{fmt(l.observed_on, locale)}{l.notes ? ` · ${l.notes}` : ""}</p>
                 </div>
                 <Button variant="ghost" size="icon" className="h-11 w-11" aria-label={t.del} onClick={async () => { await supabase.from("symptom_logs").delete().eq("id", l.id); load(); }}><Trash2 className="w-4 h-4" /></Button>
               </li>
@@ -157,6 +160,7 @@ const Tracker = ({ userId }: { userId: string }) => {
 };
 
 const Notes = ({ userId }: { userId: string }) => {
+  const locale = useLocale();
   const { t, lang } = useFarmerLang();
   const tr = useText();
   const [notes, setNotes] = useState<Note[]>([]);
@@ -199,7 +203,7 @@ const Notes = ({ userId }: { userId: string }) => {
           <div className="flex items-start justify-between gap-2">
             <div>
               <h3 className="font-heading font-bold text-foreground">{n.title}</h3>
-              <p className="text-xs text-muted-foreground">{n.crop ? `${n.crop} · ` : ""}{fmt(n.updated_at)}</p>
+              <p className="text-xs text-muted-foreground">{n.crop ? `${n.crop} · ` : ""}{fmt(n.updated_at, locale)}</p>
             </div>
             <div className="flex">
               <Button variant="ghost" size="icon" className="h-11 w-11" aria-label={t.edit} onClick={() => { setEditing(n.id); setForm({ title: n.title, crop: n.crop ?? "", body: n.body }); window.scrollTo({ top: 0, behavior: "smooth" }); }}><Pencil className="w-4 h-4" /></Button>
@@ -214,6 +218,7 @@ const Notes = ({ userId }: { userId: string }) => {
 };
 
 const FarmerDashboard = () => {
+  const locale = useLocale();
   const { t, lang } = useFarmerLang();
   const tr = useText();
   const { user, loading } = useAuthUser();

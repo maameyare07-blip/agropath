@@ -1,6 +1,7 @@
 import { useText } from "@/lib/farmerI18n";
 import { motion } from "framer-motion";
 import { GraduationCap, BookOpen, Microscope, ShieldCheck, Leaf } from "lucide-react";
+import OfficialTitle from "./OfficialTitle";
 
 const degrees = [
   {
@@ -59,7 +60,7 @@ const EducationSection = () => { const tr = useText(); return (
               </div>
             </div>
 
-            <h3 className="font-heading font-bold text-lg text-foreground mb-1">{tr(d.degree)}</h3>
+            <h3 className="font-heading font-bold text-lg text-foreground mb-1"><OfficialTitle title={d.degree} /></h3>
             <p className="text-sm text-muted-foreground mb-5">
               <a
                 href={d.institutionUrl}
@@ -77,7 +78,7 @@ const EducationSection = () => { const tr = useText(); return (
                 <Microscope className="w-4 h-4 text-primary" />
                 <span className="text-xs font-semibold text-primary uppercase">{tr("Research Thesis")}</span>
               </div>
-              <p className="text-sm text-foreground font-semibold italic">{tr(d.thesis)}</p>
+              <p className="text-sm text-foreground font-semibold italic"><OfficialTitle title={d.thesis} /></p>
             </div>
 
             {/* Specializations */}

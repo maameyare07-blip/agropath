@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Newspaper, ExternalLink } from "lucide-react";
 import { usePublishedContent, safeContentUrl } from "@/lib/publishedContent";
 import { Button } from "@/components/ui/button";
+import OfficialTitle from "./OfficialTitle";
 import { useText } from "@/lib/farmerI18n";
 
 const ArticlesSection = () => {
@@ -21,7 +22,7 @@ const ArticlesSection = () => {
         <h2 className="font-heading text-3xl sm:text-4xl font-bold text-foreground mt-3">{tr("PathoSolutions Blog")}</h2>
         <p className="text-muted-foreground mt-4 max-w-xl mx-auto">{tr("A platform where I share practical knowledge, research insights, and solutions for plant disease management and sustainable agriculture.")}</p>
       </motion.div>
-      {articles.length > 0 && <div className="divide-y border-y mt-8">{articles.map(article => <article key={article.id} className="py-6"><h3 className="font-heading text-xl font-semibold break-words">{article.title}</h3><p className="text-muted-foreground mt-3 whitespace-pre-wrap break-words">{article.summary}</p>{safeContentUrl(article.url) && <Button asChild variant="outline" className="mt-4 min-h-11"><a href={safeContentUrl(article.url)} target="_blank" rel="noopener noreferrer">{text("Read Articles")}<ExternalLink /></a></Button>}</article>)}</div>}
+      {articles.length > 0 && <div className="divide-y border-y mt-8">{articles.map(article => <article key={article.id} className="py-6"><h3 className="font-heading text-xl font-semibold break-words">{<OfficialTitle title={article.title} />}</h3><p className="text-muted-foreground mt-3 whitespace-pre-wrap break-words">{text(article.summary)}</p>{safeContentUrl(article.url) && <Button asChild variant="outline" className="mt-4 min-h-11"><a href={safeContentUrl(article.url)} target="_blank" rel="noopener noreferrer">{text("Read Articles")}<ExternalLink /></a></Button>}</article>)}</div>}
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}

@@ -1,4 +1,4 @@
-import { useText } from "@/lib/farmerI18n";
+import { useLang, useText } from "@/lib/farmerI18n";
 import { motion } from "framer-motion";
 import { Quote, MessageSquarePlus, ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -27,16 +27,27 @@ const initials = (name: string) =>
     .join("")
     .toUpperCase();
 
-const Card = ({ t }: { t: Testimonial }) => { const tr = useText(); return (
+const Card = ({ t }: { t: Testimonial }) => {
+  const tr = useText();
+  const { lang } = useLang();
+  const [showOriginal, setShowOriginal] = useState(false);
+  const translated = tr(t.message);
+  const available = translated !== t.message;
+  return (
   <div className="group relative h-full bg-card rounded-2xl p-7 border border-border shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden">
     <div className="absolute top-0 start-0 end-0 h-1 bg-gradient-to-r from-primary to-accent opacity-0 group-hover:opacity-100 transition-opacity" />
     <Quote className="w-9 h-9 text-primary/20 mb-4" />
-    <p className="text-foreground/90 text-base leading-relaxed mb-6 whitespace-pre-wrap">"{t.message}"</p>
+    <p className="text-foreground/90 text-base leading-relaxed mb-3 whitespace-pre-wrap">{lang === "en" || available ? `“${translated}”` : tr("Translation not available yet. Show the original English text below.")}</p>
+    {lang !== "en" && <div className="mb-6">
+      {available && <p className="text-xs text-muted-foreground">{tr("Translated from English")}</p>}
+      <Button variant="ghost" className="min-h-11 px-0 text-primary" aria-expanded={showOriginal} onClick={() => setShowOriginal(value => !value)}>{tr(showOriginal ? "Hide original" : "Show original")}</Button>
+      {showOriginal && <p lang="en" dir="ltr" className="text-sm text-muted-foreground whitespace-pre-wrap border-s-2 ps-3">{t.message}</p>}
+    </div>}
     <div className="flex items-center gap-4 pt-5 border-t border-border">
       {t.photo_url ? (
         <img
           src={t.photo_url}
-          alt={t.full_name}
+          alt={tr(t.full_name)}
           className="w-12 h-12 rounded-full object-cover flex-shrink-0 border border-border"
         />
       ) : (
@@ -45,9 +56,9 @@ const Card = ({ t }: { t: Testimonial }) => { const tr = useText(); return (
         </div>
       )}
       <div className="min-w-0">
-        <p className="font-heading font-semibold text-foreground leading-tight">{t.full_name}</p>
-        <p className="text-xs text-primary font-medium mt-0.5">{t.position}</p>
-        <p className="text-xs text-muted-foreground mt-0.5 truncate">{t.organization}</p>
+        <p className="font-heading font-semibold text-foreground leading-tight">{tr(t.full_name)}</p>
+        <p className="text-xs text-primary font-medium mt-0.5">{tr(t.position)}</p>
+        <p className="text-xs text-muted-foreground mt-0.5 truncate">{tr(t.organization)}</p>
       </div>
     </div>
   </div>

@@ -1,4 +1,6 @@
 import { Helmet } from "react-helmet-async";
+import { useLang, useOwnerName, useText } from "@/lib/farmerI18n";
+import { useEffect } from "react";
 
 const SITE = "https://agropath.lovable.app";
 const SOCIAL_IMAGE =
@@ -14,6 +16,17 @@ type SeoProps = {
 
 const Seo = ({ title, description, path, ogType = "website", noindex = false }: SeoProps) => {
   const url = `${SITE}${path}`;
+  const text = useText();
+  const name = useOwnerName();
+  const { lang } = useLang();
+  title = text(title);
+  description = text(description);
+  useEffect(() => {
+    document.querySelector('meta[name="author"]')?.setAttribute("content", name);
+    for (const selector of ['meta[property="og:image:alt"]', 'meta[name="twitter:image:alt"]']) {
+      document.querySelector(selector)?.setAttribute("content", text("Mohamed Mohamud SH Hassan — Plant Pathology Specialist"));
+    }
+  }, [lang, name]);
 
   return (
     <Helmet>

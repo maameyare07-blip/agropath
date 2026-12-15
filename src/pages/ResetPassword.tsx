@@ -1,3 +1,4 @@
+import { localizedError } from "@/lib/siteText";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -6,9 +7,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "@/hooks/use-toast";
 import Seo from "@/components/Seo";
-import { useFarmerLang } from "@/lib/farmerI18n";
+import { useFarmerLang, useLang } from "@/lib/farmerI18n";
 
 const ResetPassword = () => {
+  const { lang } = useLang();
   const { t } = useFarmerLang();
   const navigate = useNavigate();
   const [password, setPassword] = useState("");
@@ -20,7 +22,7 @@ const ResetPassword = () => {
     const { error } = await supabase.auth.updateUser({ password });
     setLoading(false);
     if (error) {
-      toast({ title: t.error, description: error.message, variant: "destructive" });
+      toast({ title: t.error, description: localizedError(error.message, lang), variant: "destructive" });
       return;
     }
     toast({ title: t.passwordSaved });

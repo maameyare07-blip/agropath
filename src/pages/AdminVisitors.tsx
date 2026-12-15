@@ -1,3 +1,4 @@
+import { useLocale } from "@/lib/farmerI18n";
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router-dom";
 import { BarChart3, Globe2, Loader2, RefreshCw, Users, Eye } from "lucide-react";
@@ -8,6 +9,7 @@ import { useFarmerLang, useText } from "@/lib/farmerI18n";
 import type { TrafficGroup, TrafficReport } from "@/lib/visitorStatistics";
 
 export default function AdminVisitors() {
+  const locale = useLocale();
   const text = useText();
   const { lang } = useFarmerLang();
   const [params, setParams] = useSearchParams();
@@ -19,8 +21,8 @@ export default function AdminVisitors() {
     if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("Invalid traffic report");
     return data as unknown as TrafficReport;
   }});
-  const number = (value: number) => value.toLocaleString(lang);
-  const date = (value: string) => new Date(value.length === 10 ? `${value}T00:00:00Z` : value).toLocaleDateString(lang, { month: "short", day: "numeric", timeZone: "UTC" });
+  const number = (value: number) => value.toLocaleString(locale);
+  const date = (value: string) => new Date(value.length === 10 ? `${value}T00:00:00Z` : value).toLocaleDateString(locale, { month: "short", day: "numeric", timeZone: "UTC" });
   const label = (value: string) => {
     if (value === "unknown") return text("Unknown country");
     if (value === "direct") return text("Direct / internal");
@@ -64,7 +66,7 @@ export default function AdminVisitors() {
         <p>{text("Countries are approximate network-reported locations when available; unavailable locations are shown as Unknown country. No names, emails, account IDs or IP addresses are stored. Sources show referring website names only.")}</p>
         <p>{text("Country lookup uses Country.is after acceptance. VPNs, network routing and blocked lookups can affect the results.")}</p>
         <p>{text("New visits appear when you refresh this report. Public counters can be affected by automated or spoofed requests.")}</p>
-        {stats.data.first_recorded_at && <p>{text("First recorded visit:")} {new Date(stats.data.first_recorded_at).toLocaleString(lang, { timeZone: "UTC" })} UTC</p>}
+        {stats.data.first_recorded_at && <p>{text("First recorded visit:")} {new Date(stats.data.first_recorded_at).toLocaleString(locale, { timeZone: "UTC" })} UTC</p>}
       </aside>
     </>}
   </main>;

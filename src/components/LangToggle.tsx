@@ -8,7 +8,7 @@ const LangToggle = ({ compact = false }: { compact?: boolean }) => {
   const tr = useText();
   const current = LANGS.find((l) => l.code === lang) ?? LANGS[0];
   return (
-    <DropdownMenu>
+    <DropdownMenu dir={lang === "ar" ? "rtl" : "ltr"}>
       <DropdownMenuTrigger asChild>
         <Button
           type="button"

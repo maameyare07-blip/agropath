@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Award, Calendar, Clock, FileText, MapPin, Users } from "lucide-react";
 
 import TrainingGallery from "./TrainingGallery";
+import OfficialTitle from "./OfficialTitle";
 import certUnsdcf from "@/assets/certificates/United_Nations_Sustainable_Development_Cooperation_Framework.pdf.asset.json";
 import certClimate from "@/assets/certificates/Climate_Change_Peace_and_Security_Understanding_Climate_Related_Security_Risks.pdf.asset.json";
 import certPrimer from "@/assets/certificates/Foundational_Primer_on_the_2030_Agenda_for_Sustainable_Development.pdf.asset.json";
@@ -184,7 +185,7 @@ const TrainingCard = ({ training, index }: { training: Training; index: number }
       </div>
 
       <h3 className="font-heading font-bold text-xl text-foreground mb-2 leading-snug">
-        {tr(training.title)}
+        <OfficialTitle title={training.title} />
       </h3>
 
       {training.role && (
@@ -193,7 +194,7 @@ const TrainingCard = ({ training, index }: { training: Training; index: number }
           <span>
             <span className="font-semibold text-foreground">{tr(training.role)}</span>
             {training.coFacilitators?.length
-              ? ` — ${tr("with co-facilitator")} ${training.coFacilitators.join(", ")}`
+              ? ` — ${tr("with co-facilitator")} ${training.coFacilitators.map(name => tr(name)).join(", ")}`
               : ""}
           </span>
         </p>

@@ -1,15 +1,16 @@
+import { useText } from "@/lib/farmerI18n";
 type AgroPathLogoProps = {
   className?: string;
 };
 
-const AgroPathLogo = ({ className }: AgroPathLogoProps) => (
+const AgroPathLogo = ({ className }: AgroPathLogoProps) => { const text = useText(); return (
   <svg
     viewBox="0 0 32 32"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     className={className}
     role="img"
-    aria-label="AgroPath logo"
+    aria-label={text("AgroPath logo")}
   >
     <rect x="1" y="1" width="30" height="30" rx="6" fill="#2f6b3a" />
     <text
@@ -25,6 +26,6 @@ const AgroPathLogo = ({ className }: AgroPathLogoProps) => (
       <tspan fill="#c9a227">P</tspan>
     </text>
   </svg>
-);
+); };
 
 export default AgroPathLogo;

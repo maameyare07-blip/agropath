@@ -1,3 +1,4 @@
+import { localizedError } from "@/lib/siteText";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Loader2 } from "lucide-react";
@@ -11,13 +12,14 @@ import Wordmark from "@/components/Wordmark";
 import AgroPathLogo from "@/components/AgroPathLogo";
 import Seo from "@/components/Seo";
 import LangToggle from "@/components/LangToggle";
-import { useFarmerLang } from "@/lib/farmerI18n";
+import { useFarmerLang, useLang } from "@/lib/farmerI18n";
 import { useAuthUser } from "@/hooks/useAuthUser";
 
 type Mode = "signin" | "signup" | "forgot";
 
 const FarmerAuth = () => {
   const { t } = useFarmerLang();
+  const { lang } = useLang();
   const navigate = useNavigate();
   const { user } = useAuthUser();
   const [mode, setMode] = useState<Mode>("signin");
@@ -30,7 +32,7 @@ const FarmerAuth = () => {
     if (user) navigate("/farmer/dashboard", { replace: true });
   }, [user, navigate]);
 
-  const fail = (msg: string) => toast({ title: t.error, description: msg, variant: "destructive" });
+  const fail = (msg: string) => toast({ title: t.error, description: localizedError(msg, lang), variant: "destructive" });
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

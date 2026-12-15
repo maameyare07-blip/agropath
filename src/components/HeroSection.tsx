@@ -35,7 +35,7 @@ const HeroSection = () => {
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center lg:text-left"
+            className="text-center lg:text-start"
           >
             <div className="text-center mb-6">
               <Wordmark className="block font-heading text-3xl sm:text-4xl font-bold tracking-tight" />

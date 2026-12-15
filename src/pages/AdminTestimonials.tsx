@@ -1,4 +1,6 @@
-import { useText } from "@/lib/farmerI18n";
+import { localizedError } from "@/lib/siteText";
+import { useLocale } from "@/lib/farmerI18n";
+import { useLang, useText } from "@/lib/farmerI18n";
 import { useEffect, useState, useCallback } from "react";
 import { Loader2, Check, X, Trash2, Pencil, ExternalLink } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -57,6 +59,8 @@ const StatusBadge = ({ s }: { s: Row["status"] }) => {
 };
 
 const AdminTestimonials = () => {
+  const { lang } = useLang();
+  const locale = useLocale();
   const tr = useText();
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
@@ -73,7 +77,7 @@ const AdminTestimonials = () => {
       .select("*")
       .order("created_at", { ascending: false });
     if (error) {
-      toast({ title: tr("Failed to load"), description: error.message, variant: "destructive" });
+      toast({ title: tr("Failed to load"), description: localizedError(error.message, lang), variant: "destructive" });
     }
     setRows(((data as Row[]) ?? []).map(r => ({ ...r, photo_url: r.photo_url })));
     setPhotoLinks(new Map((await resolveTestimonialPhotos(((data as Row[]) ?? []).map(r => ({ id: r.id, photo_url: r.photo_url })), true)).map(r => [r.id, r.photo_url])));
@@ -85,7 +89,7 @@ const AdminTestimonials = () => {
   const setStatus = async (row: Row, status: Row["status"]) => {
     const { error } = await supabase.from("testimonials").update({ status }).eq("id", row.id);
     if (error) {
-      toast({ title: tr("Update failed"), description: error.message, variant: "destructive" });
+      toast({ title: tr("Update failed"), description: localizedError(error.message, lang), variant: "destructive" });
       return;
     }
     toast({ title: tr("Marked as {status}", { status: tr(status) }) });
@@ -99,7 +103,7 @@ const AdminTestimonials = () => {
       await supabase.storage.from("testimonial-photos").remove([deleting.photo_url]);
     }
     if (error) {
-      toast({ title: tr("Delete failed"), description: error.message, variant: "destructive" });
+      toast({ title: tr("Delete failed"), description: localizedError(error.message, lang), variant: "destructive" });
     } else {
       toast({ title: tr("Deleted") });
       load();
@@ -122,7 +126,7 @@ const AdminTestimonials = () => {
       .eq("id", editing.id);
     setSaving(false);
     if (error) {
-      toast({ title: tr("Save failed"), description: error.message, variant: "destructive" });
+      toast({ title: tr("Save failed"), description: localizedError(error.message, lang), variant: "destructive" });
       return;
     }
     toast({ title: tr("Saved") });
@@ -197,7 +201,7 @@ const AdminTestimonials = () => {
                           <a href={`mailto:${r.email}`} className="hover:underline">
                             {r.email}
                           </a>{" "}
-                          · {new Date(r.created_at).toLocaleDateString()}
+                          · {new Date(r.created_at).toLocaleDateString(locale)}
                         </p>
                       </div>
                       <StatusBadge s={r.status} />

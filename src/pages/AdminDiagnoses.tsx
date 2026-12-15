@@ -1,3 +1,4 @@
+import { useLocale } from "@/lib/farmerI18n";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Loader2, RefreshCw, Sprout } from "lucide-react";
@@ -7,6 +8,7 @@ import { useFarmerLang, useText } from "@/lib/farmerI18n";
 
 const PAGE_SIZE = 20;
 export default function AdminDiagnoses() {
+  const locale = useLocale();
   const text = useText();
   const { lang } = useFarmerLang();
   const [page, setPage] = useState(0);
@@ -23,7 +25,7 @@ export default function AdminDiagnoses() {
     {rows.isPending ? <Loader2 aria-label={text("Loading")} className="animate-spin text-primary" /> : rows.isError ? <div role="alert"><p>{text("Unable to load diagnoses")}</p><Button className="mt-4" onClick={() => void rows.refetch()}>{text("Retry")}</Button></div> : <>
       {rows.data.photoError && <p role="alert" className="text-destructive mb-4">{text("Some photos could not be loaded. Try refreshing.")}</p>}
       {rows.data.items.length === 0 ? <div className="py-16 text-center text-muted-foreground"><Sprout className="mx-auto mb-4" />{text("No saved diagnoses yet.")}</div> : <div className="space-y-4">{rows.data.items.map(row => <article key={row.id} className="bg-card border border-border rounded-lg p-4 sm:p-6 min-w-0">
-        <div className="flex flex-wrap justify-between gap-3 mb-4"><div><h2 className="text-xl font-heading font-semibold" dir="auto">{row.crop || "—"}</h2><p className="text-sm text-muted-foreground">{new Date(row.created_at).toLocaleString(lang)}</p></div><p className="text-sm text-muted-foreground">{text("Farmer")} <span dir="ltr" className="font-mono">{row.user_id.slice(0, 8)}</span></p></div>
+        <div className="flex flex-wrap justify-between gap-3 mb-4"><div><h2 className="text-xl font-heading font-semibold" dir="auto">{row.crop || "—"}</h2><p className="text-sm text-muted-foreground">{new Date(row.created_at).toLocaleString(locale)}</p></div><p className="text-sm text-muted-foreground">{text("Farmer")} <span dir="ltr" className="font-mono">{row.user_id.slice(0, 8)}</span></p></div>
         <dl className="space-y-4"><div><dt className="font-semibold">{text("Symptoms")}</dt><dd dir="auto" className="whitespace-pre-wrap break-words text-muted-foreground mt-1">{row.symptoms || "—"}</dd></div><div><dt className="font-semibold">{text("Preliminary assessment")}</dt><dd dir="auto" className="whitespace-pre-wrap break-words text-muted-foreground mt-1">{row.answer}</dd></div></dl>
         {row.photos.length > 0 && <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-5">{row.photos.map((url, index) => <a key={url} href={url} target="_blank" rel="noopener noreferrer"><img src={url} loading="lazy" alt={text("Crop photo {number}", { number: index + 1 })} className="w-full aspect-square object-contain bg-muted rounded-lg border border-border" /></a>)}</div>}
       </article>)}</div>}

@@ -1,3 +1,4 @@
+import { useLocale } from "@/lib/farmerI18n";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Activity, Loader2, RefreshCw, Trash2 } from "lucide-react";
@@ -9,6 +10,7 @@ import { useFarmerLang, useText } from "@/lib/farmerI18n";
 
 const PAGE_SIZE = 25;
 export default function AdminErrors() {
+  const locale = useLocale();
   const text = useText();
   const { lang } = useFarmerLang();
   const cache = useQueryClient();
@@ -34,7 +36,7 @@ export default function AdminErrors() {
     <div className="flex flex-wrap items-center justify-between gap-4 mb-6"><div><h1 className="font-heading text-3xl font-bold">{text("Site health")}</h1><p className="text-muted-foreground mt-2">{rows.data?.count ?? "—"} {text("Client errors")}</p></div><div className="flex flex-wrap gap-2"><Button variant="outline" disabled={rows.isFetching} onClick={() => void rows.refetch()}><RefreshCw />{text("Refresh")}</Button><Button variant="destructive" disabled={rows.isPending || rows.isError || !rows.data?.count} onClick={() => setConfirm(true)}><Trash2 />{text("Clear all")}</Button></div></div>
     {rows.isPending ? <Loader2 aria-label={text("Loading")} className="animate-spin text-primary" /> : rows.isError ? <div role="alert"><p>{text("Unable to load client errors")}</p><Button className="mt-4" onClick={() => void rows.refetch()}>{text("Retry")}</Button></div> : <>
       {rows.data.items.length === 0 ? <div className="py-16 text-center text-muted-foreground"><Activity className="mx-auto mb-4" />{text("No client errors found")}</div> : <div className="space-y-4">{rows.data.items.map(row => <article key={row.id} className="bg-card border border-border rounded-lg p-4 sm:p-6 min-w-0">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground mb-3"><time>{new Date(row.created_at).toLocaleString(lang)}</time><span dir="ltr" className="break-all">{row.route || "—"}</span></div>
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground mb-3"><time>{new Date(row.created_at).toLocaleString(locale)}</time><span dir="ltr" className="break-all">{row.route || "—"}</span></div>
         <p dir="auto" className="font-medium whitespace-pre-wrap break-words">{row.message}</p>
         <dl className="mt-4 text-sm"><dt className="font-semibold">{text("Device")}</dt><dd dir="ltr" className="break-all text-muted-foreground mt-1">{row.user_agent || "—"}{row.viewport ? ` · ${row.viewport}` : ""}</dd></dl>
         {row.stack && <details className="mt-4"><summary className="text-primary cursor-pointer min-h-11 flex items-center">{text("Stack trace")}</summary><pre dir="ltr" className="whitespace-pre-wrap break-all bg-muted p-3 rounded-md text-xs">{row.stack}</pre></details>}

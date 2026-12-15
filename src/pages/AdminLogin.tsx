@@ -1,4 +1,5 @@
-import { useText } from "@/lib/farmerI18n";
+import { localizedError } from "@/lib/siteText";
+import { useLang, useText } from "@/lib/farmerI18n";
 import { useEffect, useState } from "react";
 import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import { Leaf, Loader2 } from "lucide-react";
@@ -11,6 +12,7 @@ import Wordmark from "@/components/Wordmark";
 import Seo from "@/components/Seo";
 
 const AdminLogin = () => {
+  const { lang } = useLang();
   const tr = useText();
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -34,7 +36,7 @@ const AdminLogin = () => {
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     setLoading(false);
     if (error) {
-      toast({ title: tr("Login failed"), description: error.message, variant: "destructive" });
+      toast({ title: tr("Login failed"), description: localizedError(error.message, lang), variant: "destructive" });
       return;
     }
     navigate(next, { replace: true });

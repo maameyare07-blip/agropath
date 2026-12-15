@@ -1,3 +1,4 @@
+import { useLocale } from "@/lib/farmerI18n";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { Activity, BookOpen, Mail, MessageSquare, Sprout, Users, RefreshCw, Loader2 } from "lucide-react";
@@ -6,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useFarmerLang, useText } from "@/lib/farmerI18n";
 
 export default function AdminOverview() {
+  const locale = useLocale();
   const text = useText();
   const { lang } = useFarmerLang();
   const stats = useQuery({ queryKey: ["admin-stats"], queryFn: async () => {
@@ -16,7 +18,7 @@ export default function AdminOverview() {
   }});
   const count = (key: string) => {
     const value = stats.data?.[key];
-    return typeof value === "number" ? value.toLocaleString(lang) : "—";
+    return typeof value === "number" ? value.toLocaleString(locale) : "—";
   };
   const cards = [
     { title: "Testimonials", icon: MessageSquare, to: "/admin/testimonials", values: [["Approved", "testimonials_approved"], ["Pending", "testimonials_pending"], ["Rejected", "testimonials_rejected"]] },

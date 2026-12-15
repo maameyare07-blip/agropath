@@ -5,6 +5,7 @@ import { BookOpen, Calendar, FileText, Users } from "lucide-react";
 
 import { usePublishedContent, safeContentUrl } from "@/lib/publishedContent";
 import { Loader2 } from "lucide-react";
+import OfficialTitle from "./OfficialTitle";
 
 const articleSchema = {
   "@context": "https://schema.org",
@@ -71,17 +72,20 @@ const PublicationsSection = () => {
             </div>
 
             <h3 className="font-heading font-bold text-xl text-foreground mb-2 leading-snug">
-              {pub.title}
+              <OfficialTitle title={pub.title} />
             </h3>
             <p className="text-sm text-muted-foreground mb-4">{tr("In")}{" "}
-              <span className="italic text-foreground font-medium">{pub.in_book}</span>
+              <span className="italic text-foreground font-medium"><OfficialTitle title={pub.in_book} /></span>
             </p>
 
             <div className="flex items-start gap-2 mb-4 text-sm text-muted-foreground">
               <Users className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
               <span>
                 <span className="font-medium text-foreground">{tr("Authors:")}</span>
-                {" "}{pub.authors.map(author => author.replace("(Corresponding Author)", `(${tr("Corresponding Author")})`).replace("(Co-Author)", `(${tr("Co-Author")})`)).join("; ")}
+                {" "}{pub.authors.map(author => {
+                  const [name] = author.split(" (");
+                  return author.replace(name, tr(name)).replace("(Corresponding Author)", `(${tr("Corresponding Author")})`).replace("(Co-Author)", `(${tr("Co-Author")})`);
+                }).join("; ")}
               </span>
             </div>
 

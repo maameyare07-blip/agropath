@@ -1,4 +1,4 @@
-import { useText } from "@/lib/farmerI18n";
+import { useOwnerName, useText } from "@/lib/farmerI18n";
 import { motion } from "framer-motion";
 import { Phone, Mail, MessageCircle, Send } from "lucide-react";
 import { useState } from "react";
@@ -34,10 +34,11 @@ const contactSchema = z.object({
 
 const ContactSection = () => {
   const tr = useText();
+  const name = useOwnerName();
   const [form, setForm] = useState({ name: "", email: "", inquiry: "", message: "" });
 
   const buildMessage = () => {
-    return `Hello Mohamed,%0A%0AName: ${encodeURIComponent(form.name)}%0AEmail: ${encodeURIComponent(form.email)}%0AInquiry Type: ${encodeURIComponent(form.inquiry)}%0A%0A${encodeURIComponent(form.message)}`;
+    return encodeURIComponent(`${tr("Hello {name},", { name })}\n\n${tr("Name")}: ${form.name}\n${tr("Email")}: ${form.email}\n${tr("Inquiry Type")}: ${tr(form.inquiry)}\n\n${form.message}`);
   };
 
   const validate = () => {
@@ -56,8 +57,8 @@ const ContactSection = () => {
 
   const sendEmail = () => {
     if (!validate()) return;
-    const subject = encodeURIComponent(`[${form.inquiry}] Portfolio Inquiry from ${form.name}`);
-    const body = `Name: ${form.name}%0D%0AEmail: ${form.email}%0D%0AInquiry Type: ${form.inquiry}%0D%0A%0D%0A${encodeURIComponent(form.message)}`;
+    const subject = encodeURIComponent(`[${tr(form.inquiry)}] ${tr("Portfolio inquiry from {name}", { name: form.name })}`);
+    const body = buildMessage();
     window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
   };
 
@@ -152,7 +153,7 @@ const ContactSection = () => {
                 </SelectTrigger>
                 <SelectContent className="bg-popover">
                   {inquiryTypes.map((t) => (
-                    <SelectItem key={tr(t)} value={tr(t)}>{tr(t)}</SelectItem>
+                    <SelectItem key={tr(t)} value={t}>{tr(t)}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
