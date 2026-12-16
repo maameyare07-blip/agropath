@@ -1,20 +1,12 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { translateText } from "./siteText";
 
-export type Lang = "en" | "so" | "ar";
+export type Lang = "en" | "so" | "ar" | (string & {});
 
 import en from "./locales/en.json";
-import so from "./locales/so.json";
-import ar from "./locales/ar.json";
-import { browserLanguage, ownerName, localeFor } from "./localization";
+import { browserLanguage, dictionaries, ownerName, localeFor } from "./localization";
 
-export const LANGS: { code: Lang; label: string; short: string }[] = [
-  { code: "en", label: "English", short: "EN" },
-  { code: "so", label: "Af-Soomaali", short: "SO" },
-  { code: "ar", label: "العربية", short: "ع" },
-];
-
-const dict = { en: en.farmer, so: so.farmer, ar: ar.farmer };
+export const LANGS = Object.entries(dictionaries).map(([code, dictionary]) => ({ code, label: dictionary.language.label, short: dictionary.language.short }));
 const STORAGE_KEY = "site-lang";
 type Ctx = { lang: Lang; t: typeof en.farmer; setLang: (l: Lang) => void; toggle: () => void };
 const LangContext = createContext<Ctx | null>(null);
@@ -22,7 +14,7 @@ const LangContext = createContext<Ctx | null>(null);
 const readLang = (): Lang => {
   try {
     const v = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem("farmer-lang");
-    if (v === "so" || v === "ar" || v === "en") return v;
+    if (v && dictionaries[v]) return v;
   } catch {
     // storage unavailable
   }
@@ -33,7 +25,7 @@ export const FarmerLangProvider = ({ children }: { children: ReactNode }) => {
   const [lang, setLang] = useState<Lang>(readLang);
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.documentElement.dir = dictionaries[lang].language.direction;
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch {
@@ -41,7 +33,7 @@ export const FarmerLangProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [lang]);
   const toggle = () => setLang((l) => (l === "en" ? "so" : l === "so" ? "ar" : "en"));
-  return <LangContext.Provider value={{ lang, t: dict[lang], setLang, toggle }}>{children}</LangContext.Provider>;
+  return <LangContext.Provider value={{ lang, t: dictionaries[lang].farmer, setLang, toggle }}>{children}</LangContext.Provider>;
 };
 
 export const useFarmerLang = () => {
